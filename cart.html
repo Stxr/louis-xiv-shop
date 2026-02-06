@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 路易十四手办旗舰店</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: #f5f5f5; }
+        .header { background: white; padding: 20px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; background: linear-gradient(90deg, #ff6600 0%, #ff3300 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-back { background: #666; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+        .btn-back:hover { background: #444; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .cart-title { font-size: 28px; margin-bottom: 20px; }
+        .cart-table { background: white; border-radius: 8px; overflow: hidden; }
+        .table-header { display: grid; grid-template-columns: 50px 300px 1fr 150px 150px 100px 100px; padding: 20px; background: #f9f9f9; font-weight: bold; border-bottom: 2px solid #e0e0e0; }
+        .cart-item { display: grid; grid-template-columns: 50px 300px 1fr 150px 150px 100px 100px; padding: 20px; border-bottom: 1px solid #f0f0f0; align-items: center; }
+        .cart-item:hover { background: #fafafa; }
+        .checkbox { width: 20px; height: 20px; }
+        .item-info { display: flex; gap: 15px; align-items: center; }
+        .item-image { width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; }
+        .item-name { flex: 1; }
+        .price { color: #ff6600; font-size: 18px; font-weight: bold; }
+        .quantity-controls { display: flex; align-items: center; gap: 5px; }
+        .qty-btn { width: 25px; height: 25px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 3px; }
+        .qty-input { width: 50px; height: 25px; text-align: center; border: 1px solid #ddd; border-radius: 3px; }
+        .subtotal { font-weight: bold; color: #333; }
+        .delete-btn { color: #999; cursor: pointer; }
+        .delete-btn:hover { color: #ff3300; }
+        .cart-footer { background: white; margin-top: 20px; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .select-all { display: flex; align-items: center; gap: 10px; }
+        .cart-summary { display: flex; align-items: center; gap: 30px; }
+        .total-price { font-size: 24px; color: #ff6600; font-weight: bold; }
+        .btn-checkout { background: #ff6600; color: white; padding: 15px 50px; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-checkout:hover { background: #ff3300; }
+        .empty-cart { text-align: center; padding: 100px 20px; background: white; border-radius: 8px; }
+        .empty-cart-icon { font-size: 80px; margin-bottom: 20px; }
+        .btn-shop { background: #ff6600; color: white; padding: 12px 40px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 20px; }
+        @media (max-width: 768px) {
+            .table-header, .cart-item { grid-template-columns: 1fr; gap: 10px; }
+            .item-info { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">路易十四旗舰店 - 购物车</div>
+            <a href="index.html" class="btn-back">继续购物</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="cart-title">🛒 我的购物车</h1>
+
+        <div id="cartContent"></div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="select-all">
+                <input type="checkbox" id="selectAll" class="checkbox" onchange="toggleSelectAll()">
+                <label for="selectAll">全选</label>
+                <button onclick="deleteSelected()" style="margin-left: 20px; border: none; background: none; color: #666; cursor: pointer;">删除选中</button>
+            </div>
+            <div class="cart-summary">
+                <div>
+                    已选择 <span id="selectedCount" style="color: #ff6600; font-weight: bold;">0</span> 件商品
+                </div>
+                <div>
+                    合计: <span class="total-price">¥<span id="totalPrice">0</span></span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">结算</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('cart');
+            if (saved) {
+                cart = JSON.parse(saved);
+            } else {
+                // Demo data
+                cart = [
+                    { id: 1, name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, qty: 1, selected: true },
+                    { id: 2, name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, qty: 2, selected: true },
+                    { id: 5, name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, qty: 1, selected: false },
+                ];
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const content = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>购物车是空的</h2>
+                        <p style="color: #999; margin-top: 10px;">快去挑选喜欢的商品吧！</p>
+                        <a href="index.html" class="btn-shop">去购物</a>
+                    </div>
+                `;
+                document.getElementById('cartFooter').style.display = 'none';
+                return;
+            }
+
+            content.innerHTML = `
+                <div class="cart-table">
+                    <div class="table-header">
+                        <div></div>
+                        <div>商品信息</div>
+                        <div>规格</div>
+                        <div>单价</div>
+                        <div>数量</div>
+                        <div>小计</div>
+                        <div>操作</div>
+                    </div>
+                    ${cart.map((item, index) => `
+                        <div class="cart-item">
+                            <input type="checkbox" class="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleItem(${index})">
+                            <div class="item-info">
+                                <div class="item-image">👑</div>
+                                <div class="item-name">${item.name}</div>
+                            </div>
+                            <div>标准版</div>
+                            <div class="price">¥${item.price}</div>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+                                <input type="number" class="qty-input" value="${item.qty}" min="1" readonly>
+                                <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+                            </div>
+                            <div class="subtotal">¥${item.price * item.qty}</div>
+                            <div class="delete-btn" onclick="deleteItem(${index})">🗑️ 删除</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('cartFooter').style.display = 'flex';
+            updateSummary();
+        }
+
+        function toggleItem(index) {
+            cart[index].selected = !cart[index].selected;
+            saveCart();
+            updateSummary();
+        }
+
+        function toggleSelectAll() {
+            const checked = document.getElementById('selectAll').checked;
+            cart.forEach(item => item.selected = checked);
+            saveCart();
+            renderCart();
+        }
+
+        function increaseQty(index) {
+            cart[index].qty++;
+            saveCart();
+            renderCart();
+        }
+
+        function decreaseQty(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty--;
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function deleteItem(index) {
+            if (confirm('确定要删除这件商品吗？')) {
+                cart.splice(index, 1);
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function deleteSelected() {
+            if (confirm('确定要删除选中的商品吗？')) {
+                cart = cart.filter(item => !item.selected);
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function updateSummary() {
+            const selected = cart.filter(item => item.selected);
+            const count = selected.reduce((sum, item) => sum + item.qty, 0);
+            const total = selected.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('selectedCount').textContent = count;
+            document.getElementById('totalPrice').textContent = total;
+
+            const allSelected = cart.length > 0 && cart.every(item => item.selected);
+            document.getElementById('selectAll').checked = allSelected;
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function checkout() {
+            const selected = cart.filter(item => item.selected);
+            if (selected.length === 0) {
+                alert('请选择要结算的商品');
+                return;
+            }
+            alert('跳转到订单确认页面... （功能开发中）');
+        }
+
+        loadCart();
+    </script>
+</body>
+</html>

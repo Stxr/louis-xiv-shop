@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 路易十四手办旗舰店</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: #f5f5f5; margin: 0; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; }
+        .breadcrumb { color: #999; font-size: 14px; margin-bottom: 20px; }
+        .breadcrumb a { color: #666; text-decoration: none; }
+        .breadcrumb a:hover { color: #ff6600; }
+        .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .product-gallery { }
+        .main-image { width: 100%; height: 500px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; margin-bottom: 15px; }
+        .thumbnail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .thumbnail { height: 100px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; }
+        .product-info-detail h1 { font-size: 24px; margin-bottom: 15px; }
+        .price-section { background: #fff5f0; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .price-label { color: #999; font-size: 14px; }
+        .price-current { color: #ff6600; font-size: 36px; font-weight: bold; margin: 10px 0; }
+        .price-original { color: #999; text-decoration: line-through; font-size: 16px; }
+        .promo-tags { display: flex; gap: 10px; margin-top: 15px; }
+        .promo-tag { background: #ff3300; color: white; padding: 5px 15px; border-radius: 3px; font-size: 12px; }
+        .specs-section { margin: 20px 0; }
+        .spec-item { display: flex; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .spec-label { width: 120px; color: #999; }
+        .spec-value { flex: 1; }
+        .quantity-section { margin: 20px 0; }
+        .quantity-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .qty-btn { width: 30px; height: 30px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px; }
+        .qty-input { width: 60px; height: 30px; text-align: center; border: 1px solid #ddd; border-radius: 4px; }
+        .action-buttons { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { padding: 15px 40px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .btn-buy { background: #ff6600; color: white; }
+        .btn-cart { background: #ff9900; color: white; }
+        .btn-back { background: #666; color: white; padding: 10px 20px; text-decoration: none; display: inline-block; border-radius: 4px; margin-bottom: 20px; }
+        .btn-back:hover { background: #444; }
+        .tabs { display: flex; border-bottom: 2px solid #f0f0f0; margin-top: 40px; }
+        .tab { padding: 15px 30px; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab.active { border-color: #ff6600; color: #ff6600; font-weight: bold; }
+        .tab-content { padding: 30px 0; }
+        .review-item { padding: 20px; border-bottom: 1px solid #f0f0f0; }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .review-author { font-weight: bold; }
+        .review-rating { color: #ff9900; }
+        @media (max-width: 768px) { .product-detail { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-back">← 返回首页</a>
+        
+        <div class="breadcrumb">
+            <a href="index.html">首页</a> / <a href="index.html">热卖推荐</a> / 商品详情
+        </div>
+
+        <div class="product-detail">
+            <div class="product-gallery">
+                <div class="main-image" id="mainImage">👑</div>
+                <div class="thumbnail-grid">
+                    <div class="thumbnail">👑</div>
+                    <div class="thumbnail" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">📸</div>
+                    <div class="thumbnail" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">📸</div>
+                    <div class="thumbnail" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">📸</div>
+                </div>
+            </div>
+
+            <div class="product-info-detail">
+                <h1 id="productTitle">路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏</h1>
+                
+                <div class="price-section">
+                    <div class="price-label">促销价</div>
+                    <div class="price-current">¥<span id="productPrice">2888</span></div>
+                    <div class="price-original">原价: ¥<span id="originalPrice">3688</span></div>
+                    <div class="promo-tags">
+                        <span class="promo-tag">限时特惠</span>
+                        <span class="promo-tag">满1000减100</span>
+                        <span class="promo-tag">全国包邮</span>
+                    </div>
+                </div>
+
+                <div class="specs-section">
+                    <div class="spec-item">
+                        <div class="spec-label">比例尺寸</div>
+                        <div class="spec-value">1:6 比例 (约30cm高)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">材质</div>
+                        <div class="spec-value">树脂 + 金属配件</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">工艺</div>
+                        <div class="spec-value">纯手工涂装，博物馆级复刻</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">配件</div>
+                        <div class="spec-value">宝座、权杖、证书、展示盒</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">库存</div>
+                        <div class="spec-value" style="color: #ff6600; font-weight: bold;">仅剩 23 件</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">发货</div>
+                        <div class="spec-value">48小时内发货 · 顺丰包邮</div>
+                    </div>
+                </div>
+
+                <div class="quantity-section">
+                    <div class="price-label">数量</div>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="decreaseQty()">-</button>
+                        <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10">
+                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                        <span style="color: #999; font-size: 14px; margin-left: 15px;">限购10件</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-buy" onclick="buyNow()">立即购买</button>
+                    <button class="btn btn-cart" onclick="addToCart()">加入购物车</button>
+                </div>
+
+                <div style="margin-top: 30px; padding: 15px; background: #f9f9f9; border-radius: 4px; font-size: 14px; color: #666;">
+                    ✓ 7天无理由退换<br>
+                    ✓ 正品保证，假一赔十<br>
+                    ✓ 全国联保，终身维护<br>
+                    ✓ 赠送收藏证书及展示盒
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('detail')">商品详情</div>
+            <div class="tab" onclick="showTab('review')">用户评价 (1,234)</div>
+            <div class="tab" onclick="showTab('qa')">常见问题</div>
+        </div>
+
+        <div class="tab-content" id="tabContent">
+            <div id="detailTab">
+                <h3>商品描述</h3>
+                <p>路易十四（1638-1715），法国波旁王朝国王，被誉为"太阳王"，统治法国长达72年。本款手办完美还原了路易十四登基时期的王者风范。</p>
+                
+                <h3 style="margin-top: 30px;">工艺细节</h3>
+                <ul style="line-height: 2;">
+                    <li>采用进口树脂材质，手感细腻，重量适中</li>
+                    <li>每一件都经过30道以上手工涂装工序</li>
+                    <li>宝座采用金属铸造，镀金工艺</li>
+                    <li>服饰纹理精细雕刻，高度还原历史</li>
+                    <li>配备专属收藏证书，编号唯一</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">收藏价值</h3>
+                <p>限量发行5000套，每套独立编号。历史题材手办收藏市场近年升值显著，本款作为路易十四题材的代表作品，具有极高的收藏和投资价值。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = {
+            1: { name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, originalPrice: 3688 },
+            2: { name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, originalPrice: 4280 },
+            3: { name: "路易十四战争时期盔甲版 金属质感 可动关节 收藏佳品", price: 4299, originalPrice: 5299 },
+            4: { name: "路易十四青年时期手办 贵族服饰 纯手工打造 精致礼盒装", price: 1980, originalPrice: 2680 },
+            5: { name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, originalPrice: 12999 },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id') || 1;
+        const product = products[productId] || products[1];
+
+        document.getElementById('productTitle').textContent = product.name;
+        document.getElementById('productPrice').textContent = product.price;
+        document.getElementById('originalPrice').textContent = product.originalPrice;
+
+        function increaseQty() {
+            const input = document.getElementById('quantity');
+            if (input.value < 10) input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty() {
+            const input = document.getElementById('quantity');
+            if (input.value > 1) input.value = parseInt(input.value) - 1;
+        }
+
+        function buyNow() {
+            alert('跳转到订单确认页面... （功能开发中）');
+        }
+
+        function addToCart() {
+            const qty = document.getElementById('quantity').value;
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.push({ id: productId, name: product.name, price: product.price, qty: parseInt(qty) });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`已添加 ${qty} 件到购物车！`);
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const content = document.getElementById('tabContent');
+            if (tab === 'review') {
+                content.innerHTML = `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-author">收藏家李先生</span>
+                            <span class="review-rating">⭐⭐⭐⭐⭐ 5.0</span>
+                        </div>
+                        <div>质量非常好，做工精细，细节到位。宝座的金属质感很棒，值得收藏！</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-author">手办爱好者王女士</span>
+                            <span class="review-rating">⭐⭐⭐⭐⭐ 5.0</span>
+                        </div>
+                        <div>包装精美，送礼很有面子。收到货后立刻展示在客厅，客人都说好看！</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-author">历史迷张先生</span>
+                            <span class="review-rating">⭐⭐⭐⭐⭐ 4.9</span>
+                        </div>
+                        <div>作为路易十四粉丝，这款手办完全超出预期。细节还原度很高，值得入手！</div>
+                    </div>
+                `;
+            } else if (tab === 'qa') {
+                content.innerHTML = `
+                    <h3>发货与物流</h3>
+                    <p><strong>Q: 多久发货？</strong><br>A: 拍下后48小时内发货，节假日顺延。</p>
+                    <p><strong>Q: 包邮吗？</strong><br>A: 全国包邮（偏远地区除外），顺丰配送。</p>
+                    
+                    <h3 style="margin-top: 30px;">售后服务</h3>
+                    <p><strong>Q: 可以退换货吗？</strong><br>A: 支持7天无理由退换，收到货不满意可申请退款。</p>
+                    <p><strong>Q: 如何保养？</strong><br>A: 避免阳光直射，定期用软布擦拭即可。</p>
+                `;
+            } else {
+                content.innerHTML = document.getElementById('detailTab').outerHTML;
+            }
+        }
+    </script>
+</body>
+</html>
