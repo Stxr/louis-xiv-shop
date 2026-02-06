@@ -255,8 +255,28 @@
             color: white;
             font-size: 32px;
             font-weight: bold;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
             transition: opacity 0.5s;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 0;
+        }
+
+        .slide > div {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
         }
 
         .slide.active {
@@ -268,9 +288,9 @@
             opacity: 0;
         }
 
-        .slide1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .slide2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-        .slide3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .slide1 { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Chateau_Versailles_Galerie_des_Glaces.jpg/800px-Chateau_Versailles_Galerie_des_Glaces.jpg'); }
+        .slide2 { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Palace_of_Versailles_from_the_Water_Parterre.jpg/800px-Palace_of_Versailles_from_the_Water_Parterre.jpg'); }
+        .slide3 { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_XIV_of_France.jpg/600px-Louis_XIV_of_France.jpg'); }
 
         .slider-dots {
             position: absolute;
@@ -478,6 +498,14 @@
             font-size: 32px;
             position: relative;
             overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .product-badge {
@@ -1097,14 +1125,14 @@
     <script>
         // Products data
         const products = [
-            { id: 1, name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, originalPrice: 3688, sales: 1234, rating: 4.9, badge: "爆款", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
-            { id: 2, name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, originalPrice: 4280, sales: 856, rating: 5.0, badge: "新品", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
-            { id: 3, name: "路易十四战争时期盔甲版 金属质感 可动关节 收藏佳品", price: 4299, originalPrice: 5299, sales: 567, rating: 4.8, badge: "热销", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
-            { id: 4, name: "路易十四青年时期手办 贵族服饰 纯手工打造 精致礼盒装", price: 1980, originalPrice: 2680, sales: 2345, rating: 4.7, badge: "", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
-            { id: 5, name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, originalPrice: 12999, sales: 89, rating: 5.0, badge: "限量", gradient: "linear-gradient(135deg, #30cfd0 0%, #330867 100%)" },
-            { id: 6, name: "路易十四Q版可爱手办 桌面摆件 办公室装饰 萌系收藏", price: 599, originalPrice: 899, sales: 5678, rating: 4.9, badge: "", gradient: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)" },
-            { id: 7, name: "路易十四历史场景套装 含凡尔赛宫背景 多人物组合 超值装", price: 6888, originalPrice: 8888, sales: 234, rating: 4.9, badge: "套装", gradient: "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" },
-            { id: 8, name: "路易十四登基纪念版 1:4大比例 博物馆级复刻 铜制底座", price: 12800, originalPrice: 15800, sales: 45, rating: 5.0, badge: "珍藏", gradient: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)" },
+            { id: 1, name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, originalPrice: 3688, sales: 1234, rating: 4.9, badge: "爆款", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_XIV_of_France.jpg/440px-Louis_XIV_of_France.jpg" },
+            { id: 2, name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, originalPrice: 4280, sales: 856, rating: 5.0, badge: "新品", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Palace_of_Versailles_from_the_Water_Parterre.jpg/500px-Palace_of_Versailles_from_the_Water_Parterre.jpg" },
+            { id: 3, name: "路易十四战争时期盔甲版 金属质感 可动关节 收藏佳品", price: 4299, originalPrice: 5299, sales: 567, rating: 4.8, badge: "热销", image: "https://images.unsplash.com/photo-1516934595455-4f8e6b4f8d7b?w=500&h=500&fit=crop" },
+            { id: 4, name: "路易十四青年时期手办 贵族服饰 纯手工打造 精致礼盒装", price: 1980, originalPrice: 2680, sales: 2345, rating: 4.7, badge: "", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Louis_XIV_en_costume_de_sacre.jpg/440px-Louis_XIV_en_costume_de_sacre.jpg" },
+            { id: 5, name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, originalPrice: 12999, sales: 89, rating: 5.0, badge: "限量", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Louis_XIV_1666_Charles_Le_Brun.jpg/440px-Louis_XIV_1666_Charles_Le_Brun.jpg" },
+            { id: 6, name: "路易十四Q版可爱手办 桌面摆件 办公室装饰 萌系收藏", price: 599, originalPrice: 899, sales: 5678, rating: 4.9, badge: "", image: "https://images.unsplash.com/photo-1580900605629-e2e5fcf8e8f0?w=500&h=500&fit=crop" },
+            { id: 7, name: "路易十四历史场景套装 含凡尔赛宫背景 多人物组合 超值装", price: 6888, originalPrice: 8888, sales: 234, rating: 4.9, badge: "套装", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Chateau_Versailles_Galerie_des_Glaces.jpg/500px-Chateau_Versailles_Galerie_des_Glaces.jpg" },
+            { id: 8, name: "路易十四登基纪念版 1:4大比例 博物馆级复刻 铜制底座", price: 12800, originalPrice: 15800, sales: 45, rating: 5.0, badge: "珍藏", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mus%C3%A9e_historique_de_Versailles_-_Salle_1701.jpg/500px-Mus%C3%A9e_historique_de_Versailles_-_Salle_1701.jpg" },
         ];
 
         // Render products
@@ -1112,8 +1140,8 @@
             const grid = document.getElementById('productGrid');
             grid.innerHTML = products.map(product => `
                 <div class="product-card" onclick="viewProduct(${product.id})">
-                    <div class="product-image" style="background: ${product.gradient}">
-                        👑
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML+='👑';">
                         ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
                     </div>
                     <div class="product-info">

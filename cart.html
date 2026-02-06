@@ -20,7 +20,8 @@
         .cart-item:hover { background: #fafafa; }
         .checkbox { width: 20px; height: 20px; }
         .item-info { display: flex; gap: 15px; align-items: center; }
-        .item-image { width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; }
+        .item-image { width: 80px; height: 80px; background: #f5f5f5; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .item-image img { width: 100%; height: 100%; object-fit: cover; }
         .item-name { flex: 1; }
         .price { color: #ff6600; font-size: 18px; font-weight: bold; }
         .quantity-controls { display: flex; align-items: center; gap: 5px; }
@@ -217,9 +218,9 @@
             } else {
                 // Demo data
                 cart = [
-                    { id: 1, name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, qty: 1, selected: true },
-                    { id: 2, name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, qty: 2, selected: true },
-                    { id: 5, name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, qty: 1, selected: false },
+                    { id: 1, name: "路易十四国王宝座版手办 1:6比例 超精细涂装 限量收藏", price: 2888, qty: 1, selected: true, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_XIV_of_France.jpg/440px-Louis_XIV_of_France.jpg" },
+                    { id: 2, name: "路易十四凡尔赛宫廷装扮 1:8比例 豪华版 含权杖配件", price: 3680, qty: 2, selected: true, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Palace_of_Versailles_from_the_Water_Parterre.jpg/500px-Palace_of_Versailles_from_the_Water_Parterre.jpg" },
+                    { id: 5, name: "路易十四太阳王限量版 全球仅500套 黄金镀层 收藏证书", price: 9999, qty: 1, selected: false, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Louis_XIV_1666_Charles_Le_Brun.jpg/440px-Louis_XIV_1666_Charles_Le_Brun.jpg" },
                 ];
             }
             renderCart();
@@ -256,7 +257,9 @@
                         <div class="cart-item">
                             <input type="checkbox" class="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleItem(${index})">
                             <div class="item-info">
-                                <div class="item-image">👑</div>
+                                <div class="item-image">
+                                    <img src="${item.image || 'https://via.placeholder.com/80'}" alt="${item.name}" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML+='👑';">
+                                </div>
                                 <div class="item-name">${item.name}</div>
                             </div>
                             <div>标准版</div>
