@@ -45,7 +45,115 @@
         .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
         .review-author { font-weight: bold; }
         .review-rating { color: #ff9900; }
-        @media (max-width: 768px) { .product-detail { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { 
+            .container { 
+                padding: 10px; 
+                margin: 10px auto; 
+            }
+            
+            .btn-back { 
+                padding: 8px 15px; 
+                font-size: 13px; 
+                margin-bottom: 12px; 
+            }
+            
+            .breadcrumb { 
+                font-size: 12px; 
+                margin-bottom: 12px; 
+            }
+            
+            .product-detail { 
+                grid-template-columns: 1fr; 
+                gap: 20px; 
+            }
+            
+            .main-image { 
+                height: 300px; 
+                font-size: 36px; 
+            }
+            
+            .thumbnail { 
+                height: 70px; 
+                font-size: 20px; 
+            }
+            
+            .product-info-detail h1 { 
+                font-size: 18px; 
+                line-height: 1.4; 
+            }
+            
+            .price-section { 
+                padding: 15px; 
+            }
+            
+            .price-current { 
+                font-size: 28px; 
+            }
+            
+            .price-original { 
+                font-size: 14px; 
+            }
+            
+            .promo-tags { 
+                flex-wrap: wrap; 
+                gap: 8px; 
+            }
+            
+            .promo-tag { 
+                padding: 4px 10px; 
+                font-size: 11px; 
+            }
+            
+            .spec-item { 
+                padding: 10px 0; 
+                flex-direction: column; 
+                gap: 5px; 
+            }
+            
+            .spec-label { 
+                width: 100%; 
+                font-weight: bold; 
+            }
+            
+            .action-buttons { 
+                flex-direction: column; 
+                gap: 10px; 
+            }
+            
+            .btn { 
+                width: 100%; 
+                padding: 12px 30px; 
+                font-size: 15px; 
+            }
+            
+            .tabs { 
+                overflow-x: auto; 
+                -webkit-overflow-scrolling: touch; 
+            }
+            
+            .tab { 
+                padding: 12px 20px; 
+                font-size: 13px; 
+                white-space: nowrap; 
+            }
+            
+            .tab-content { 
+                padding: 20px 0; 
+                font-size: 14px; 
+            }
+            
+            .tab-content h3 { 
+                font-size: 16px; 
+            }
+            
+            .tab-content ul { 
+                padding-left: 20px; 
+            }
+            
+            .review-item { 
+                padding: 15px; 
+            }
+        }
     </style>
 </head>
 <body>

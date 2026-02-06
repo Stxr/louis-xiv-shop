@@ -39,8 +39,140 @@
         .empty-cart-icon { font-size: 80px; margin-bottom: 20px; }
         .btn-shop { background: #ff6600; color: white; padding: 12px 40px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 20px; }
         @media (max-width: 768px) {
-            .table-header, .cart-item { grid-template-columns: 1fr; gap: 10px; }
-            .item-info { flex-direction: column; align-items: flex-start; }
+            .header { padding: 12px 0; }
+            .header-content { 
+                padding: 0 10px; 
+                flex-direction: column; 
+                gap: 12px; 
+                align-items: stretch; 
+            }
+            .logo { 
+                font-size: 18px; 
+                text-align: center; 
+            }
+            .btn-back { 
+                padding: 8px 15px; 
+                font-size: 13px; 
+                text-align: center; 
+            }
+            
+            .container { 
+                padding: 0 10px; 
+                margin: 15px auto; 
+            }
+            
+            .cart-title { 
+                font-size: 20px; 
+                margin-bottom: 15px; 
+            }
+            
+            .table-header { 
+                display: none; /* 移动端隐藏表头 */ 
+            }
+            
+            .cart-item { 
+                grid-template-columns: 1fr; 
+                gap: 12px; 
+                padding: 15px; 
+                border-radius: 8px; 
+                margin-bottom: 10px; 
+            }
+            
+            .item-info { 
+                flex-direction: row; 
+                align-items: center; 
+                gap: 12px; 
+            }
+            
+            .item-image { 
+                width: 60px; 
+                height: 60px; 
+                font-size: 24px; 
+                flex-shrink: 0; 
+            }
+            
+            .item-name { 
+                font-size: 13px; 
+            }
+            
+            .price { 
+                font-size: 16px; 
+            }
+            
+            .quantity-controls { 
+                justify-content: flex-start; 
+            }
+            
+            .qty-btn { 
+                width: 28px; 
+                height: 28px; 
+            }
+            
+            .qty-input { 
+                width: 50px; 
+                height: 28px; 
+            }
+            
+            .subtotal { 
+                font-size: 16px; 
+            }
+            
+            .delete-btn { 
+                font-size: 14px; 
+            }
+            
+            .cart-footer { 
+                flex-direction: column; 
+                gap: 15px; 
+                padding: 15px; 
+                position: sticky; 
+                bottom: 0; 
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1); 
+            }
+            
+            .select-all { 
+                width: 100%; 
+                justify-content: space-between; 
+            }
+            
+            .cart-summary { 
+                width: 100%; 
+                flex-direction: column; 
+                gap: 12px; 
+            }
+            
+            .cart-summary > div { 
+                display: flex; 
+                justify-content: space-between; 
+                width: 100%; 
+            }
+            
+            .total-price { 
+                font-size: 20px; 
+            }
+            
+            .btn-checkout { 
+                width: 100%; 
+                padding: 12px 30px; 
+                font-size: 15px; 
+            }
+            
+            .empty-cart { 
+                padding: 60px 20px; 
+            }
+            
+            .empty-cart-icon { 
+                font-size: 60px; 
+            }
+            
+            .empty-cart h2 { 
+                font-size: 20px; 
+            }
+            
+            .btn-shop { 
+                padding: 10px 30px; 
+                font-size: 14px; 
+            }
         }
     </style>
 </head>

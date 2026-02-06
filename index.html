@@ -604,8 +604,33 @@
         }
 
         @media (max-width: 768px) {
+            /* Top bar - 移动端隐藏部分链接 */
+            .top-bar {
+                font-size: 11px;
+                padding: 6px 0;
+            }
+
+            .top-bar-content {
+                padding: 0 10px;
+            }
+
+            .top-bar a {
+                margin: 0 5px;
+            }
+
+            /* Header - 移动端布局 */
+            .header {
+                padding: 12px 0;
+            }
+
             .header-content {
                 flex-wrap: wrap;
+                padding: 0 10px;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
             }
 
             .search-area {
@@ -614,19 +639,254 @@
                 max-width: 100%;
             }
 
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+            .search-box input {
+                padding: 10px 12px;
+                font-size: 13px;
             }
 
-            .shop-info {
-                flex-direction: column;
-                gap: 20px;
+            .search-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+
+            .hot-keywords {
+                font-size: 11px;
+                white-space: nowrap;
+                overflow-x: auto;
+            }
+
+            .hot-keywords a {
+                margin-right: 12px;
+            }
+
+            .header-actions {
+                gap: 12px;
+            }
+
+            .action-btn {
+                font-size: 11px;
+            }
+
+            .action-btn .icon {
+                font-size: 20px;
+            }
+
+            /* Navigation - 移动端横向滚动 */
+            .nav {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-content {
+                padding: 0 10px;
             }
 
             .nav-menu {
                 gap: 15px;
                 overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-menu li {
+                padding: 12px 0;
+                font-size: 13px;
+            }
+
+            /* Banner - 移动端高度调整 */
+            .banner-section {
+                margin: 12px auto;
+                padding: 0 10px;
+            }
+
+            .banner-slider {
+                height: 200px;
+            }
+
+            .slide {
+                font-size: 18px;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .slider-dots {
+                bottom: 10px;
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            /* Shop info - 移动端垂直布局 */
+            .shop-info {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 10px;
+                margin: 12px auto;
+            }
+
+            .shop-left {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .shop-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+
+            .shop-details h2 {
+                font-size: 18px;
+            }
+
+            .shop-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .shop-actions {
+                width: 100%;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            /* Products - 移动端2列布局 */
+            .products {
+                margin: 15px auto;
+                padding: 0 10px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .filter-tab {
+                padding: 6px 12px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .product-card {
+                border-radius: 6px;
+            }
+
+            .product-image {
+                height: 160px;
+                font-size: 24px;
+            }
+
+            .product-badge {
+                top: 6px;
+                left: 6px;
+                padding: 3px 8px;
+                font-size: 10px;
+            }
+
+            .product-info {
+                padding: 10px;
+            }
+
+            .product-title {
+                font-size: 12px;
+                height: 36px;
+                margin-bottom: 8px;
+            }
+
+            .product-price {
+                font-size: 18px;
+            }
+
+            .product-price .currency {
+                font-size: 12px;
+            }
+
+            .product-original-price {
+                font-size: 10px;
+            }
+
+            .product-meta {
+                font-size: 11px;
+            }
+
+            /* Footer - 移动端单列 */
+            .footer {
+                padding: 30px 15px 15px;
+                margin-top: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-section h3 {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .footer-section ul li {
+                font-size: 12px;
+                margin-bottom: 6px;
+            }
+
+            .footer-bottom {
+                font-size: 11px;
+                margin-top: 20px;
+                padding-top: 15px;
+            }
+        }
+
+        /* 超小屏幕优化 */
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 16px;
+            }
+
+            .product-grid {
+                gap: 6px;
+            }
+
+            .product-image {
+                height: 140px;
+                font-size: 20px;
+            }
+
+            .product-title {
+                font-size: 11px;
+                height: 33px;
+            }
+
+            .product-price {
+                font-size: 16px;
             }
         }
     </style>
